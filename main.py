@@ -1,8 +1,23 @@
+import os, threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+class Ping(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"OK")
+    def do_HEAD(self):
+        self.send_response(200)
+        self.end_headers()
+def run_web():
+    port = int(os.environ.get("PORT", 10000))
+    HTTPServer(("0.0.0.0", port), Ping).serve_forever()
+
+threading.Thread(target=run_web, daemon=True).start()
 """
 KinoBot – Asosiy fayl
 Barcha handlerlar, ConversationHandler holatlari va bot ishga tushirish
 """
-
 import logging
 import asyncio
 from datetime import datetime
