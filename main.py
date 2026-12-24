@@ -21,6 +21,7 @@ Barcha handlerlar, ConversationHandler holatlari va bot ishga tushirish
 import logging
 logging.getLogger("httpx").setLevel(logging.WARNING)
 logging.getLogger("telegram.ext.Application").setLevel(logging.DEBUG)
+logging.getLogger("telegram.ext.ExtBot").setLevel(logging.DEBUG)
 import asyncio
 from datetime import datetime
 from telegram import Update, Message
